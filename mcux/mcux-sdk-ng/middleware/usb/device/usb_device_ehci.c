@@ -1575,6 +1575,7 @@ usb_status_t USB_DeviceEhciInit(uint8_t controllerId,
 
     /* Set the EHCI to default status. */
     USB_DeviceEhciSetDefaultState(ehciState);
+    ehciState->registerBase->PORTSC1 |= USBHS_PORTSC1_PFSC_MASK;
     *ehciHandle = (usb_device_controller_handle)ehciState;
 #if (defined(USB_DEVICE_CONFIG_CHARGER_DETECT) && (USB_DEVICE_CONFIG_CHARGER_DETECT > 0U)) && \
     (defined(FSL_FEATURE_SOC_USBHSDCD_COUNT) && (FSL_FEATURE_SOC_USBHSDCD_COUNT > 0U))
